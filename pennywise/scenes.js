@@ -387,12 +387,12 @@ shot(7.75, 10.3, (t, lt) => {
   const sh = shakeV(t, 16);
   radialBG(540 + sh[0], 1150, '#1a5fd6', '#69c3ff', 22, t * 0.6, { glow: 'rgba(255,255,255,0.5)' });
   speedLines(540, 1150, t, { n: 50, r0: 600, col: 'rgba(255,255,255,0.6)' });
-  const jump = Math.max(0, Math.sin(clamp(lt / 0.45) * Math.PI)) * 120;
-  const sq = lt < 0.45 ? 1 + 0.25 * Math.sin(clamp(lt / 0.45) * Math.PI) : 1 + 0.08 * Math.sin(lt * 30) * Math.exp(-(lt - 0.45) * 4);
+  const jump = Math.max(0, Math.sin(clamp(lt / 0.45) * Math.PI)) * 45;
+  const sq = lt < 0.45 ? 1 + 0.14 * Math.sin(clamp(lt / 0.45) * Math.PI) : 1 + 0.08 * Math.sin(lt * 30) * Math.exp(-(lt - 0.45) * 4);
   ctx.save(); ctx.translate(sh[0], sh[1]);
-  drawSanya({ x: 540, y: 2350, s: 2.05, sq, jump, arms: 'panic', t, mouth: 'scream', open: 0.6 + 0.4 * flap(t, 7.8, 10.2, 18), pupR: 0.4, eyes: 1.2, brow: 1.3, hairUp: 1, pale: 0.7, sweat: 1, shiver: 0.4 });
+  drawSanya({ x: 540, y: 2440, s: 2.05, sq, jump, arms: 'panic', t, mouth: 'scream', open: 0.6 + 0.4 * flap(t, 7.8, 10.2, 18), pupR: 0.4, eyes: 1.2, brow: 1.3, hairUp: 1, pale: 0.7, sweat: 1, shiver: 0.4 });
   ctx.restore();
-  bubble(t, 7.85, 10.2, 560, 560, 'БЛЯТЬ,\nПОШЛИ ОТСЮДА!', [540, 900], { style: 'scream', size: 74 });
+  bubble(t, 7.85, 10.2, 560, 525, 'БЛЯТЬ,\nПОШЛИ ОТСЮДА!', [540, 900], { style: 'scream', size: 72 });
   flash(0.6 * (1 - seg(lt, 0, 0.12)));
 });
 
