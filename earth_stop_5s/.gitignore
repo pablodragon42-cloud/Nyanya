@@ -1,1 +1,6 @@
 __pycache__/
+video/node_modules/
+audio/mix_premaster.wav
+audio/music_bed.wav
+audio/sfx.wav
+audio/final_mix_48k.wav
