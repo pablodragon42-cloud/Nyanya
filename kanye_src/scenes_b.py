@@ -126,9 +126,11 @@ def s_triptych(t):
     bokeh(L, 61, 30, (0, 0, W, H), 20, 60, [PURP, CYAN, (255, 180, 120)], t, drift=(8, -6), tw=1.2, alpha=0.4)
     im = add(im, L.get(blur=6))
     pw, ph = 1000, 540
-    items = [(29.75, 360, panel_music(t, pw, ph), "МУЗЫКА", -1), (32.85, 960, None, "МОДА", 1),
-             (33.45, 1560, panel_ideas(t, pw, ph), "ИДЕИ", -1)]
-    for ts, cy, pnl, lab, side in items:
+    # the music panel starts alone in the centre (bigger), then moves up when fashion arrives
+    mv = eout((t - 32.55) / 0.45)
+    items = [(29.75, lerp(900, 285, mv), panel_music(t, pw, ph), "МУЗЫКА", -1, lerp(1.0, 0.85, mv)),
+             (32.85, 780, None, "МОДА", 1, 0.85), (33.45, 1275, panel_ideas(t, pw, ph), "ИДЕИ", -1, 0.85)]
+    for ts, cy, pnl, lab, side, sc in items:
         if t < ts:
             continue
         if pnl is None:
@@ -137,8 +139,10 @@ def s_triptych(t):
         x = lerp(W / 2 + side * 1200, W / 2, k)
         frame = Image.new("RGB", (pw + 12, ph + 12), (240, 240, 245))
         frame.paste(pnl, (6, 6))
+        frame = frame.resize((int(frame.width * sc), int(frame.height * sc)), Image.BILINEAR)
         im.paste(frame, (int(x - frame.width / 2), int(cy - frame.height / 2)))
-        label(im, lab, x - pw / 2 + 30, cy - ph / 2 + 50, 46, WHITE if lab != "МОДА" else (30, 26, 30), alpha=k)
+        label(im, lab, x - frame.width / 2 + 26, cy - frame.height / 2 + 44, int(46 * sc),
+              WHITE if lab != "МОДА" else (30, 26, 30), alpha=k)
     z = lerp(1.0, 1.04, (t - 29.7) / 5.2)
     return cam(im, W / 2, H / 2, z)
 

@@ -95,7 +95,8 @@ def draw_captions(im, t):
             ci_im = cap_img(ci, act)
             k = eout((t - st) / 0.12)
             sc = lerp(0.82, 1.0, k) * min(1.0, 1010 / ci_im.width)
-            paste_c(im, ci_im, W / 2, CAP_Y, scale=sc, alpha=clamp01(k * 1.5))
+            y = 1610 if 29.6 <= t < 34.95 else CAP_Y
+            paste_c(im, ci_im, W / 2, y, scale=sc, alpha=clamp01(k * 1.5))
     return im
 
 

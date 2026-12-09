@@ -197,9 +197,10 @@ def s_stage(t):
         beams(L, (x, 130), [a], 1800, 70, col, 0.16 + 0.12 * ramp)
         L.disc(x, 130, 22, col, 1.0)
     # follow spots from the back of the hall
-    for sx in (330, 750):
-        L.disc(sx, 760, 60 + 40 * ramp, (255, 250, 235), 0.9)
-        L.poly([(sx - 10, 760), (sx + 10, 760), (600, 1500), (480, 1500)], (255, 240, 220), 0.12 + 0.2 * ramp)
+    for sx, sy in ((170, 820), (540, 700), (910, 820)):
+        L.disc(sx, sy, 26 + 22 * ramp, (255, 250, 235), 0.9)
+        L.disc(sx, sy, 70 + 40 * ramp, (255, 240, 220), 0.25)
+        L.poly([(sx - 8, sy), (sx + 8, sy), (600, 1500), (480, 1500)], (255, 240, 220), 0.1 + 0.16 * ramp)
     # phone lights in the crowd
     m, md = new_mask()
     lights = []
