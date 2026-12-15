@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="2400" height="1500"></canvas>
+<script src="common.js"></script><script src="chars.js"></script>
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+const g = ctx.createLinearGradient(0,0,0,1500); g.addColorStop(0,'#2b2f4a'); g.addColorStop(1,'#10121c');
+ctx.fillStyle = g; ctx.fillRect(0,0,2400,1500);
+ctx.fillStyle='#fff'; ctx.font='bold 34px sans-serif';
+function at(x,y,s,fn,label){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); fn(); ctx.restore(); ctx.fillStyle='#ffd84a'; ctx.fillText(label, x-90, y+60); }
+// El Silbon big
+at(330, 1380, 1.25, ()=>drawSilbon(ctx,{t:1.2, mouth:'whistle'}), 'Silbón stand');
+at(900, 1380, 1.25, ()=>drawSilbon(ctx,{t:2, mouth:'grin', hL:[160,-60], lean:-0.08, sack:{mode:'shoulder', bulge:1}}), 'Silbón grin/reach');
+// 096
+at(1400, 700, 1.2, ()=>drawSCP096(ctx,{t:1, pose:'stand'}), '096 stand');
+at(1800, 700, 1.2, ()=>drawSCP096(ctx,{t:1, pose:'shy', cry:1}), '096 shy');
+at(2200, 700, 1.0, ()=>drawSCP096(ctx,{t:1, pose:'scream', jaw:1, cry:1}), '096 scream');
+at(1450, 1400, 1.0, ()=>drawSCP096(ctx,{t:1, pose:'run', phase:1.0, jaw:0.8, cry:1}), '096 run');
+at(1850, 1400, 1.0, ()=>drawSCP096(ctx,{t:1, pose:'leap', jaw:0.9}), '096 leap');
+// hero
+at(2150, 1400, 1.3, ()=>drawHero(ctx,{t:1, mode:'walk', phase:0.7, face:'calm', flash:true}), 'hero walk');
+at(2310, 1400, 1.0, ()=>drawHero(ctx,{t:1, mode:'run', phase:2, face:'scared'}), 'hero run');
+</script></body></html>
